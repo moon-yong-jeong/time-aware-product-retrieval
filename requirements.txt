@@ -1,0 +1,7 @@
+pyserini
+faiss-cpu
+orjson
+vaderSentiment
+streamlit
+pandas
+altair

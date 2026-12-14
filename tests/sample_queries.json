@@ -1,0 +1,6 @@
+[
+  {"qid": "s1", "query": "noise cancelling earbuds with long battery life", "aspects": ["anc", "battery"]},
+  {"qid": "s2", "query": "comfortable earbuds for running", "aspects": ["fit"]},
+  {"qid": "s3", "query": "earbuds with clear call quality", "aspects": ["mic"]},
+  {"qid": "s4", "query": "cheap budget earbuds", "aspects": ["price"]}
+]

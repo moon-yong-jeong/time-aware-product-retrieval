@@ -1,0 +1,50 @@
+Momentum / recency diagnosis over 27 monthly reference dates (2021-01-01 .. 2023-03-01), 2,070 products.
+
+product/date pairs with enough history: 42,230
+
+A. Positive share of review opinions by product age
+   age at D       pairs  past year  next 6 months
+   <6 months      2,369      0.816          0.753
+   6-12 months    4,788      0.770          0.718
+   1-2 years     11,807      0.726          0.691
+   2-3 years     10,421      0.694          0.682
+   >3 years      12,845      0.704          0.695
+   rho(age, future positive share) = -0.147  (negative = older products disappoint more)
+
+B. Volume momentum by product age (lifecycle)
+   <6 months    mean +0.704   median +0.861   share rising 93%
+   6-12 months  mean -0.053   median -0.076   share rising 44%
+   1-2 years    mean -0.149   median -0.160   share rising 32%
+   2-3 years    mean -0.186   median -0.147   share rising 31%
+   >3 years     mean -0.194   median -0.137   share rising 30%
+
+C. Overlap between signals (rho over all pairs)
+   rho(momentum, recency) = +0.157
+   rho(vol, recency) = +0.172
+   rho(sent, recency) = -0.040
+   rho(momentum, rating) = +0.062
+   rho(recency, rating) = +0.263
+
+D. Does volume momentum persist? rho(volume momentum over W weeks, category-relative growth over the next W/2 weeks)
+   W =  8 weeks: rho = -0.239   (42,230 pairs)
+   W = 13 weeks: rho = -0.191   (42,230 pairs)
+   W = 26 weeks: rho = -0.071   (42,230 pairs)
+   W = 52 weeks: rho = +0.005   (42,230 pairs)
+   within age buckets (W = 26), i.e. with the lifecycle effect held fixed:
+   <6 months    rho = +0.138   (2,369 pairs)
+   6-12 months  rho = +0.152   (4,788 pairs)
+   1-2 years    rho = -0.044   (11,807 pairs)
+   2-3 years    rho = -0.129   (10,421 pairs)
+   >3 years     rho = -0.265   (12,845 pairs)
+
+E. Which signal at D anticipates the positive share of the NEXT 6 months?
+   momentum (volume + star trend)   rho = +0.139
+   volume momentum                  rho = +0.131
+   star-rating trend                rho = +0.121
+   text-sentiment trend             rho = +0.037
+   recency                          rho = +0.147
+   mean rating, past year           rho = +0.600
+   positive share, past year        rho = +0.598
+
+F. Products whose first review is >180 days before Amazon's listing date (likely reviews carried over from another listing): 155 of 2,070
+   rho(volume momentum, next-13-week growth): all -0.071   without them -0.077

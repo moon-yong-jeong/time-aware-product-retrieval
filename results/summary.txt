@@ -1,0 +1,39 @@
+nDCG@10 over 20 queries, candidates=100. * configs: weights grid-searched on 2022-01-01 (DEV) over [0.0, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 2.0, 3.0], then applied unchanged to the TEST dates.  a/b/g/d = weights of bm25 / recency / momentum / rating.
+
+=== PAST proxy (reviews in the 365 days before D) ===
+queries with at least one relevant product: 2022-01-01: 20, 2022-07-01: 20, 2023-01-01: 20
+config        a/b/g/d          vs               2022-01-01 DEV        2022-07-01        2023-01-01       TEST pooled: delta  W/T/L    p
+bm25          1/0/0/0          -               0.3590            0.2433            0.2081         
++recency      1/0.2/0/0        bm25            0.3700 11:5 *   0.2579 14:4 *   0.2326 13:6 *   +0.0196  27/ 3/10  0.0002
++momentum     1/0/0.3/0        bm25            0.3419  7:12*   0.2402  8:8     0.2233  9:8 *   +0.0061  17/ 7/16  0.1763
+full          1/0.2/0.3/0      bm25            0.3556 11:9     0.2570 16:4     0.2460 15:3 *   +0.0258  31/ 2/ 7  0.0002
++recency*     1/2/0/0          bm25            0.4679 16:4 *   0.4209 20:0 *   0.4848 19:1 *   +0.2272  39/ 0/ 1  0.0001
++momentum*    1/0/3/0          bm25            0.4042 13:7     0.2389 10:10    0.3955 18:2 *   +0.0915  28/ 0/12  0.0005
+full*         1/3/0.2/0        +recency*       0.4735 11:9     0.4292 11:8     0.4896  7:13    +0.0066  18/ 1/21  0.4875
+rating-only   0/0/0/1          bm25            0.6050 19:1 *   0.5261 19:1 *   0.5272 18:2 *   +0.3010  37/ 0/ 3  0.0001
+bm25+rating*  1/0/0/3          bm25            0.5291 18:2 *   0.5114 19:1 *   0.5005 19:1 *   +0.2803  38/ 0/ 2  0.0001
+rec+rating*   1/3/0/3          bm25+rating*    0.5757 14:6     0.5323 13:7     0.5311 13:7     +0.0258  26/ 0/14  0.0474
+full+rating*  1/3/0/3          rec+rating*     0.5757  0:0     0.5323  0:0     0.5311  0:0     +0.0000   0/40/ 0  1.0000
+per-date cells: mean nDCG@10, then wins:losses vs 'vs' (* = p < 0.05, paired randomization test, 10,000 sign flips). TEST pooled = all queries of 2022-07-01, 2023-01-01.
+
+=== FUTURE proxy (reviews in the 182 days after D) ===
+queries with at least one relevant product: 2022-01-01: 20, 2022-07-01: 20, 2023-01-01: 20
+config        a/b/g/d          vs               2022-01-01 DEV        2022-07-01        2023-01-01       TEST pooled: delta  W/T/L    p
+bm25          1/0/0/0          -               0.2105            0.1860            0.1528         
++recency      1/0.2/0/0        bm25            0.2061  8:9     0.1947 12:5     0.1688 15:2 *   +0.0123  27/ 6/ 7  0.0002
++momentum     1/0/0.3/0        bm25            0.2161 10:8     0.1929 13:2     0.1624  9:8     +0.0082  22/ 8/10  0.0240
+full          1/0.2/0.3/0      bm25            0.2160 11:6     0.2053 15:3 *   0.1799 17:3 *   +0.0232  32/ 2/ 6  0.0001
++recency*     1/2/0/0          bm25            0.2695 13:7     0.2902 16:4 *   0.2924 18:1 *   +0.1219  34/ 1/ 5  0.0001
++momentum*    1/0/3/0          bm25            0.2525 13:7     0.2246 16:4 *   0.2648 18:2 *   +0.0753  34/ 0/ 6  0.0001
+full*         1/0.8/2/0        +recency*       0.2853 12:8     0.2657  8:12    0.2842  9:11    -0.0163  17/ 0/23  0.1932
+rating-only   0/0/0/1          bm25            0.2416 11:9     0.2700 14:6     0.2831 18:2 *   +0.1071  32/ 0/ 8  0.0005
+bm25+rating*  1/0/0/3          bm25            0.2505 13:7     0.2867 16:4 *   0.3195 19:1 *   +0.1337  35/ 0/ 5  0.0001
+rec+rating*   1/1.2/0/1.2      bm25+rating*    0.3019 17:3 *   0.3178 14:6 *   0.3050  7:13    +0.0083  21/ 0/19  0.3893
+full+rating*  1/1.2/0.8/0.8    rec+rating*     0.3171 12:8     0.3314 11:9     0.3179 14:5     +0.0133  25/ 1/14  0.0331
+per-date cells: mean nDCG@10, then wins:losses vs 'vs' (* = p < 0.05, paired randomization test, 10,000 sign flips). TEST pooled = all queries of 2022-07-01, 2023-01-01.
+
+Secondary: Spearman(momentum at D, category-relative review growth over the next 13 weeks)
+date         products  momentum   volume sentiment
+2022-01-01       1530    -0.004   -0.019     0.097
+2022-07-01       1764    -0.040   -0.042     0.025
+2023-01-01       1991    -0.082   -0.110     0.149
